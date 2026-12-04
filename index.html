@@ -16,7 +16,6 @@
  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
  <style>
-  /* Layout Shift & Jitter Fixes */
   html, body {
     font-family: 'Inter', sans-serif;
     background-color: #f8fafc;
@@ -28,34 +27,81 @@
   *, ::before, ::after {
     box-sizing: border-box;
   }
-  .home-banner-wrapper { max-width: 1280px; margin: 0 auto; }
-  .home-banner { position: relative; width: 100%; overflow: hidden; background-color: #235993; line-height: 0; }
-  .home-banner img { display: block; width: 100%; height: auto; max-height: 480px; object-fit: cover; object-position: center; }
-  @media (max-width: 640px) {
-    .home-banner img { max-height: none; object-fit: contain; }
+
+  /* Roche-Inspired Oncology Hero Banner */
+  .roche-hero-banner {
+    position: relative;
+    background: linear-gradient(120deg, #0b2545 0%, #134074 52%, #1d5fa7 100%);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(186, 230, 253, 0.28);
+    box-shadow: 0 12px 30px -10px rgba(11, 37, 69, 0.35);
   }
-  .home-banner-content { background-color: #235993; padding: clamp(20px, 3vw, 36px) 20px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  .company-top-tag { font-size: clamp(0.7rem, 1vw, 0.8rem); font-weight: 700; letter-spacing: 0.1em; color: #ffffff; text-transform: uppercase; margin-bottom: 8px; display: inline-block; background-color: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.35); padding: 5px 14px; border-radius: 9999px; }
-  .home-brand { 
-    font-weight: 800; 
-    font-size: clamp(1.2rem, 2vw, 1.85rem); 
-    letter-spacing: -0.01em; 
-    margin-bottom: 8px; 
-    color: #ffffff; 
-    text-transform: uppercase; 
-    line-height: 1.2; 
+  .roche-hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 28px;
+    padding: clamp(24px, 4vw, 48px);
+  }
+  @media (max-width: 900px) {
+    .roche-hero-grid {
+      grid-template-columns: 1fr;
+      padding: 24px 20px;
+    }
+  }
+  .roche-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #bae6fd;
+    border-left: 3px solid #38bdf8;
+    padding-left: 10px;
+    margin-bottom: 12px;
+  }
+  .roche-hero-title {
+    font-size: clamp(1.45rem, 2.8vw, 2.35rem);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    margin-bottom: 12px;
+  }
+  .roche-hero-subtitle {
+    font-size: clamp(0.82rem, 1.15vw, 0.98rem);
+    line-height: 1.65;
+    color: #e0f2fe;
+    margin-bottom: 22px;
+    max-width: 620px;
+  }
+  .roche-media-frame {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #0f294a;
+    border: 1px solid rgba(186, 230, 253, 0.3);
+    min-height: 230px;
+    max-height: 340px;
     display: flex;
     align-items: center;
     justify-content: center;
   }
+  .roche-media-frame img {
+    width: 100%;
+    height: 100%;
+    max-height: 340px;
+    object-fit: cover;
+    display: block;
+  }
+
   .new-ticker-bar { background: #14375e; border: 1px solid rgba(255, 255, 255, 0.2); padding: 11px 16px; overflow: hidden; }
-  .beacon-layout-strip { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0284c7 100%); position: relative; overflow: hidden; }
-  .custom-float-btn { background: #0f172a; color: #f8fafc; border: 1px solid #334155; transition: all 0.3s ease; }
-  .custom-float-btn:hover { background: #1e293b; }
   .hide-scrollbar::-webkit-scrollbar { display: none; }
   .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-  /* Ticker Animation Styles */
   .ticker-wrapper {
     width: 100%;
     overflow: hidden;
@@ -63,25 +109,18 @@
     display: flex;
     align-items: center;
   }
-
   .ticker-content {
     display: inline-block;
     padding-left: 100%;
     animation: ticker-scroll 25s linear infinite;
     will-change: transform;
   }
-
   .ticker-wrapper:hover .ticker-content {
     animation-play-state: paused;
   }
-
   @keyframes ticker-scroll {
-    0% {
-      transform: translate3d(0, 0, 0);
-    }
-    100% {
-      transform: translate3d(-100%, 0, 0);
-    }
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-100%, 0, 0); }
   }
  </style>
 </head>
@@ -142,40 +181,49 @@
   <!-- 2. Home Section Layout -->
  <section id="home" class="w-full bg-[#235993] pt-5 pb-8 px-3 sm:px-6 lg:px-8">
    <div class="max-w-7xl mx-auto space-y-6">
-     
-     <div class="bg-[#235993] rounded-2xl border border-blue-300/30 shadow-lg overflow-hidden">
-       <div class="home-banner border-b border-blue-300/25">
-         <img src="home-banner.png" alt="Rimo Global Pharma">
-       </div>
 
-       <div class="home-banner-content">
-         <div class="max-w-4xl mx-auto flex flex-col items-center">
-           <span class="company-top-tag">Rimo Global Pharma</span>
-           
-           <h1 class="home-brand">
-             <span>Global B2B & B2C Supplier of Life-Saving Oncology & Specialty Medicine</span>
+     <!-- Roche-Style Hero Banner -->
+     <div class="roche-hero-banner">
+       <div class="roche-hero-grid">
+         <div class="text-left">
+           <div class="roche-eyebrow">
+             <span>Oncology &amp; Specialty Therapeutics</span>
+           </div>
+
+           <h1 class="roche-hero-title">
+             Global B2B &amp; B2C Supplier of Life-Saving Oncology &amp; Specialty Medicine
            </h1>
-           
-           <p class="text-blue-100 font-semibold text-xs sm:text-sm mb-2.5">
+
+           <p class="text-sky-200 font-semibold text-xs sm:text-sm mb-2">
              For Patients &amp; Healthcare Businesses Worldwide
            </p>
-           
-           <p class="text-blue-50/90 text-xs sm:text-sm font-medium max-w-3xl mb-6 leading-relaxed">
+
+           <p class="roche-hero-subtitle">
              Access to quality pharmaceutical products sourced from WHO-GMP and EU-GMP compliant certified partners in Bangladesh, with international supply support. Safe door-to-door delivery for B2C patients with a valid prescription, and reliable WHO-GMP certified wholesale sourcing for global hospitals, pharmacies, and distributors—shipped worldwide via strict cold-chain logistics (DHL &amp; Air Cargo).
            </p>
 
-           <div class="flex flex-col sm:flex-row gap-3 justify-center w-full max-w-xl">
-             <a href="https://wa.me/8801742705183?text=Hello%20Rimo%20Global%20Pharma,%20I%20have%20a%20Wholesale%20%26%20Bulk%20Inquiry%20(B2B%20Partners)." target="_blank" class="flex-1 bg-[#0f294a] hover:bg-[#0a1d36] text-white font-bold text-xs uppercase tracking-wide px-5 py-3 rounded-xl border border-blue-300/30 shadow-sm transition text-center">
-               Wholesale &amp; Bulk Inquiry (B2B Partners)
+           <div class="flex flex-col sm:flex-row gap-3 max-w-xl">
+             <a href="https://wa.me/8801742705183?text=Hello%20Rimo%20Global%20Pharma,%20I%20have%20a%20Wholesale%20%26%20Bulk%20Inquiry%20(B2B%20Partners)." target="_blank" class="flex-1 bg-[#091c34] hover:bg-[#051224] text-white font-bold text-xs uppercase tracking-wide px-5 py-3 rounded-lg border border-sky-300/35 shadow-sm transition text-center">
+               Wholesale &amp; Bulk Inquiry (B2B)
              </a>
-             <a href="https://wa.me/8801742705183?text=Hello%20Rimo%20Global%20Pharma,%20I%20would%20like%20to%20order%20with%20a%20valid%20prescription%20(B2C)." target="_blank" class="flex-1 bg-white hover:bg-blue-50 text-[#1b4778] font-bold text-xs uppercase tracking-wide px-5 py-3 rounded-xl border border-white shadow-sm transition text-center">
-               Order with Prescription (B2C Patients)
+             <a href="https://wa.me/8801742705183?text=Hello%20Rimo%20Global%20Pharma,%20I%20would%20like%20to%20order%20with%20a%20valid%20prescription%20(B2C)." target="_blank" class="flex-1 bg-white hover:bg-sky-50 text-[#0f294a] font-bold text-xs uppercase tracking-wide px-5 py-3 rounded-lg border border-white shadow-sm transition text-center">
+               Order with Prescription (B2C)
              </a>
+           </div>
+         </div>
+
+         <div class="roche-media-frame">
+           <img id="hero-banner-img" src="home-banner.png" alt="Rimo Global Pharma Oncology Banner" onerror="this.style.display='none'; document.getElementById('hero-banner-fallback').style.display='flex';">
+           <div id="hero-banner-fallback" style="display:none;" class="w-full h-60 flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-sky-900/70 to-blue-950/90">
+             <span class="text-xs font-bold uppercase tracking-widest text-sky-300 mb-2">Rimo Global Pharma</span>
+             <span class="text-lg font-extrabold text-white mb-1">Oncology &amp; Cold-Chain Supply</span>
+             <span class="text-xs text-sky-100/80 max-w-xs">WHO-GMP &amp; EU-GMP compliant sourcing with worldwide temperature-controlled air dispatch.</span>
            </div>
          </div>
        </div>
      </div>
 
+     <!-- Therapeutic Product Categories -->
      <div class="bg-[#1b4778] rounded-2xl border border-blue-300/30 shadow-lg py-7 px-4 sm:px-8">
        <div class="max-w-4xl mx-auto">
          <h2 class="text-white text-center font-bold text-sm sm:text-base uppercase tracking-wider mb-5 flex items-center justify-center gap-2">
@@ -215,19 +263,20 @@
          </div>
        </div>
      </div>
-<div class="new-ticker-bar rounded-xl shadow-sm overflow-hidden py-2">
-  <div class="ticker-wrapper">
-    <div class="ticker-content text-blue-100 font-medium text-xs sm:text-sm">
-      <span class="text-white font-bold mr-4">✦ RIMO GLOBAL PHARMA LIMITED</span>
-      <span class="text-blue-300 mr-4">•</span>
-      <span class="text-blue-100 font-medium mr-4">Strict Cold Chain Management</span>
-      <span class="text-blue-300 mr-4">•</span>
-      <span class="text-blue-100 font-medium mr-4">Temperature-Controlled Oncology Logistics</span>
-      <span class="text-blue-300 mr-4">•</span>
-      <span class="text-blue-200 font-normal mr-8">ACCESSIBLE GLOBAL HEALTHCARE – FACILITATING PROCUREMENT & EXPORT LOGISTICS</span>
-    </div>
-  </div>
-</div>
+
+     <div class="new-ticker-bar rounded-xl shadow-sm overflow-hidden py-2">
+       <div class="ticker-wrapper">
+         <div class="ticker-content text-blue-100 font-medium text-xs sm:text-sm">
+           <span class="text-white font-bold mr-4">✦ RIMO GLOBAL PHARMA LIMITED</span>
+           <span class="text-blue-300 mr-4">•</span>
+           <span class="text-blue-100 font-medium mr-4">Strict Cold Chain Management</span>
+           <span class="text-blue-300 mr-4">•</span>
+           <span class="text-blue-100 font-medium mr-4">Temperature-Controlled Oncology Logistics</span>
+           <span class="text-blue-300 mr-4">•</span>
+           <span class="text-blue-200 font-normal mr-8">ACCESSIBLE GLOBAL HEALTHCARE – FACILITATING PROCUREMENT & EXPORT LOGISTICS</span>
+         </div>
+       </div>
+     </div>
 
    </div>
  </section>
