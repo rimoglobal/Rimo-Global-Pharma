@@ -428,7 +428,6 @@
  <input type="text" id="search-input" placeholder="Search product brand, generic name, category or manufacturer..." class="w-full px-4 py-2.5 border border-slate-300 rounded-xl text-xs sm:text-sm focus:outline-none focus:border-blue-600 bg-white font-medium">
  </div>
 
- <!-- মোবাইল স্ক্রিনে পাশাপাশি ২টি কার্ড দেখানোর জন্য grid-cols-2 করা হয়েছে -->
  <div id="product-grid-container" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6"></div>
  <div id="pagination-container" class="mt-10 flex justify-center items-center gap-2 flex-wrap"></div>
  </section>
@@ -605,7 +604,6 @@
  renderNewLaunchProducts();
  function scrollNewLaunch(dir) { document.getElementById('new-launch-grid').scrollBy({ left: dir * 300, behavior: 'smooth' }); }
 
- // এখানে Beacon Pharma-র প্রথম দিকের প্রোডাক্টগুলোকে অ্যারের শেষের দিকে শিফট করা হয়েছে যাতে প্রথম ১০টি প্রোডাক্টের মধ্যে Beacon Pharma আগে না থাকে।
  const productsData = [
  { serial: 11, brand: "Acaluxen", generic: "Acalabrutinib INN", strength: "100 mg", company: "EVEREST PHARMACEUTICALS.", image: "Acaluxen 100 mg.jpg", dosageForm: "Capsule", therapeuticArea: "Blood Cancers" },
  { serial: 12, brand: "Adakras", generic: "Adagrasib", strength: "200 mg", company: "EVEREST PHARMACEUTICALS.", image: "Adakras 200 mg.jpg", dosageForm: "Tablet", therapeuticArea: "Lung Cancer" },
@@ -615,7 +613,6 @@
  { serial: 16, brand: "Ascimib", generic: "Asciminib", strength: "40 mg", company: "EVEREST PHARMACEUTICALS.", image: "Ascimib 40 mg.jpg", dosageForm: "Tablet", therapeuticArea: "Blood Cancers" },
  { serial: 17, brand: "Avapag", generic: "Avatrombopag INN", strength: "20 mg", company: "EVEREST PHARMACEUTICALS.", image: "avapag 20 mg.jpg", dosageForm: "Tablet", therapeuticArea: "Blood Cancers" },
  { serial: 18, brand: "Azarest", generic: "Azacitidine INN", strength: "300 mg", company: "EVEREST PHARMACEUTICALS.", image: "azarest 300 mg.jpg", dosageForm: "Tablet", therapeuticArea: "Blood Cancers" },
- { serial: 123, brand: "Binixen", generic: "Binimetinib INN", strength: "15 mg", company: "EVEREST PHARMACEUTICALS.", image: "Binixen  15 mg.jfif", dosageForm: "Tablet", therapeuticArea: "Other Solid Tumors" },
  { serial: 19, brand: "Caboxen 20", generic: "Cabozantinib", strength: "20 mg", company: "EVEREST PHARMACEUTICALS.", image: "Caboxen 20 mg.jpg", dosageForm: "Tablet", therapeuticArea: "Kidney & Renal Cancers" },
  { serial: 20, brand: "Caboxen 80", generic: "Cabozantinib", strength: "80 mg", company: "EVEREST PHARMACEUTICALS.", image: "Caboxen 80 mg.jpg", dosageForm: "Tablet", therapeuticArea: "Kidney & Renal Cancers" },
  { serial: 21, brand: "Capivast", generic: "Capivasertib", strength: "200 mg", company: "EVEREST PHARMACEUTICALS.", image: "Capivast 200 mg.jpg", dosageForm: "Tablet", therapeuticArea: "Breast Cancer" },
@@ -623,8 +620,6 @@
  { serial: 23, brand: "Elopag 25", generic: "Eltrombopag INN", strength: "25 mg", company: "EVEREST PHARMACEUTICALS.", image: "Elopag 25 mg.jpg", dosageForm: "Tablet", therapeuticArea: "Blood Cancers" },
  { serial: 24, brand: "Elopag 50", generic: "Eltrombopag INN", strength: "50 mg", company: "EVEREST PHARMACEUTICALS.", image: "Elopag 50 mg.jpg", dosageForm: "Tablet", therapeuticArea: "Blood Cancers" },
  { serial: 25, brand: "Enasinib", generic: "Enasidenib", strength: "50 mg", company: "EVEREST PHARMACEUTICALS.", image: "Enasinib 50 mg.jpg", dosageForm: "Tablet", therapeuticArea: "Blood Cancers" },
- { serial: 124, brand: "Encoraf", generic: "Encorafenib INN", strength: "75 mg", company: "EVEREST PHARMACEUTICALS.", image: "Encoraf 75 mg.jfif", dosageForm: "Capsule", therapeuticArea: "Other Solid Tumors" },
- { serial: 125, brand: "Enzamide", generic: "Enzalutamide INN", strength: "40 mg", company: "EVEREST PHARMACEUTICALS.", image: "Enzamide 40 mg.jfif", dosageForm: "Tablet", therapeuticArea: "Prostate & Urologic Cancers" },
  { serial: 26, brand: "Erdafixen", generic: "Erdafitinib INN", strength: "4 mg", company: "EVEREST PHARMACEUTICALS.", image: "Erdafixen 4 mg.jpg", dosageForm: "Tablet", therapeuticArea: "Prostate & Urologic Cancers" },
  { serial: 27, brand: "Eudaxen", generic: "Diazoxide BP", strength: "50 mg", company: "EVEREST PHARMACEUTICALS.", image: "Eudaxen 50 mg.jpg", dosageForm: "Capsule", therapeuticArea: "Other Solid Tumors" },
  { serial: 28, brand: "Fruquin", generic: "Fruquintinib INN", strength: "5 mg", company: "EVEREST PHARMACEUTICALS.", image: "Fruquin 5 mg.jpg", dosageForm: "Capsule", therapeuticArea: "Colorectal & Gastrointestinal Cancers" },
@@ -643,7 +638,6 @@
  { serial: 40, brand: "Olanib 150", generic: "Olaparib", strength: "150 mg", company: "EVEREST PHARMACEUTICALS.", image: "Olanib 150 mg.jpg", dosageForm: "Tablet", therapeuticArea: "Ovarian & Gynecologic Cancers" },
  { serial: 41, brand: "Pazorest", generic: "Pazopanib", strength: "200 mg", company: "EVEREST PHARMACEUTICALS.", image: "Pazorest 200 mg.jpg", dosageForm: "Tablet", therapeuticArea: "Kidney & Renal Cancers" },
  { serial: 42, brand: "Pemitinib", generic: "Pemigatinib", strength: "13.5 mg", company: "EVEREST PHARMACEUTICALS.", image: "Pemitinib 13.5 mg.jpg", dosageForm: "Tablet", therapeuticArea: "Colorectal & Gastrointestinal Cancers" },
- { serial: 126, brand: "Pemrest", generic: "Pembrolizumab INN", strength: "100 mg/4 mL", company: "EVEREST PHARMACEUTICALS.", image: "Pemrest  100 mg  4 ml.jfif", dosageForm: "Injection", therapeuticArea: "Lung Cancer" },
  { serial: 43, brand: "Palboxen", generic: "Palbociclib", strength: "125 mg", company: "EVEREST PHARMACEUTICALS.", image: "Palboxen 125 mg.jpg", dosageForm: "Capsule", therapeuticArea: "Breast Cancer" },
  { serial: 44, brand: "Ponaxen 15", generic: "Ponatinib", strength: "15 mg", company: "EVEREST PHARMACEUTICALS.", image: "Ponaxen 15.jpg", dosageForm: "Tablet", therapeuticArea: "Blood Cancers" },
  { serial: 45, brand: "Ponaxen 45", generic: "Ponatinib", strength: "45 mg", company: "EVEREST PHARMACEUTICALS.", image: "Ponaxen 45.jpg", dosageForm: "Tablet", therapeuticArea: "Blood Cancers" },
@@ -724,7 +718,6 @@
  { serial: 120, brand: "Nivomab 100", generic: "Nivolumab", strength: "100 mg", company: "ZISKA PHARMACEUTICALS.", image: "38.jpg", dosageForm: "Injection", therapeuticArea: "Lung Cancer" },
  { serial: 121, brand: "Nivomab 40", generic: "Nivolumab", strength: "40 mg", company: "ZISKA PHARMACEUTICALS.", image: "39.jpg", dosageForm: "Injection", therapeuticArea: "Lung Cancer" },
  { serial: 122, brand: "Pemromab 100", generic: "Pembrolizumab", strength: "100 mg", company: "ZISKA PHARMACEUTICALS.", image: "40.jpg", dosageForm: "Injection", therapeuticArea: "Lung Cancer" },
- // Beacon Pharma-র ওষুধগুলোকে প্রথম ১০টি থেকে সরিয়ে সবার শেষে নিয়ে আসা হলো:
  { serial: 1, brand: "Afanix", generic: "Afatinib", strength: "40 mg", company: "BEACON PHARMACEUTICALS.", image: "Afanix 40 mg.jfif", dosageForm: "Tablet", therapeuticArea: "Lung Cancer" },
  { serial: 2, brand: "Alecinix", generic: "Alectinib", strength: "150 mg", company: "BEACON PHARMACEUTICALS.", image: "Alecinix 150mg.jfif", dosageForm: "Capsule", therapeuticArea: "Lung Cancer" },
  { serial: 3, brand: "Apalunix", generic: "Apalutamide", strength: "60 mg", company: "BEACON PHARMACEUTICALS.", image: "Apalunix 60mg.jfif", dosageForm: "Tablet", therapeuticArea: "Prostate & Urologic Cancers" },
@@ -740,28 +733,60 @@
  let currentPage = 1;
  const itemsPerPage = 12;
  let searchQuery = '';
+ let activeCategoryFilter = '';
  let selectedCompany = 'all';
  let filteredProducts = [...productsData];
 
+ const antiCancerKeywords = ['cancer', 'tumor', 'leukemia', 'oncology', 'carcinoma', 'lymphoma', 'myeloma', 'melanoma', 'sarcoma'];
+
+ function matchesCategoryQuery(product, query) {
+   const normalizedQuery = query.toLowerCase().trim();
+   if (!normalizedQuery) return true;
+
+   const areaText = (product.therapeuticArea || '').toLowerCase();
+   const brandText = (product.brand || '').toLowerCase();
+   const genericText = (product.generic || '').toLowerCase();
+   const companyText = (product.company || '').toLowerCase();
+
+   if (normalizedQuery === 'anti cancer' || normalizedQuery === 'anti-cancer' || normalizedQuery === 'anticancer') {
+     return antiCancerKeywords.some(keyword =>
+       areaText.includes(keyword) || brandText.includes(keyword) || genericText.includes(keyword)
+     );
+   }
+
+   return (
+     brandText.includes(normalizedQuery) ||
+     genericText.includes(normalizedQuery) ||
+     companyText.includes(normalizedQuery) ||
+     areaText.includes(normalizedQuery)
+   );
+ }
+
  function filterProducts() {
- searchQuery = document.getElementById('search-input')?.value.toLowerCase().trim() || '';
- filteredProducts = productsData.filter(p => {
- const matchesSearch = p.brand.toLowerCase().includes(searchQuery) || 
-                       p.generic.toLowerCase().includes(searchQuery) || 
-                       p.company.toLowerCase().includes(searchQuery) ||
-                       (p.therapeuticArea && p.therapeuticArea.toLowerCase().includes(searchQuery));
- const matchesCompany = selectedCompany === 'all' || p.company.toUpperCase().includes(selectedCompany.toUpperCase());
- return matchesSearch && matchesCompany;
- });
- renderProducts(1);
+   searchQuery = document.getElementById('search-input')?.value.toLowerCase().trim() || '';
+   const effectiveQuery = activeCategoryFilter || searchQuery;
+
+   filteredProducts = productsData.filter(p => {
+     const matchesSearch = matchesCategoryQuery(p, effectiveQuery);
+     const matchesCompany = selectedCompany === 'all' || p.company.toUpperCase().includes(selectedCompany.toUpperCase());
+     return matchesSearch && matchesCompany;
+   });
+   renderProducts(1);
  }
 
  function filterByCategory(cat) {
- const searchInput = document.getElementById('search-input');
- if(searchInput) {
-   searchInput.value = cat === 'all' ? '' : cat;
+   const searchInput = document.getElementById('search-input');
+   if (!cat || cat.toLowerCase() === 'all') {
+     activeCategoryFilter = '';
+     if (searchInput) searchInput.value = '';
+   } else if (cat.toLowerCase() === 'anti cancer') {
+     activeCategoryFilter = 'anti cancer';
+     if (searchInput) searchInput.value = 'Anti Cancer';
+   } else {
+     activeCategoryFilter = '';
+     if (searchInput) searchInput.value = cat;
+   }
    filterProducts();
- }
  }
 
  function filterByCompany(company, btn) {
@@ -860,7 +885,10 @@
  }
  }
 
- document.getElementById('search-input')?.addEventListener('input', filterProducts);
+ document.getElementById('search-input')?.addEventListener('input', () => {
+   activeCategoryFilter = '';
+   filterProducts();
+ });
 
  renderProducts(1);
  </script>
