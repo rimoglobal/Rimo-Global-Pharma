@@ -43,7 +43,8 @@
     align-items: center;
     justify-content: center;
   }
-  .roche-top-banner-media img {
+  .roche-top-banner-media img,
+  .roche-top-banner-media video {
     width: 100%;
     height: auto;
     max-height: 540px;
@@ -169,7 +170,9 @@
    <div class="roche-top-banner">
      <div class="max-w-7xl mx-auto">
        <div class="roche-top-banner-media">
-         <img src="home-banner.mp4" alt="Rimo Global Pharma Oncology Banner" onerror="this.style.display='none'; document.getElementById('top-banner-fallback').style.display='flex';">
+         <video id="hero-banner-video" autoplay loop muted playsinline preload="auto" poster="home-banner.png" aria-label="Rimo Global Pharma Oncology Banner">
+           <source src="home-banner.mp4" type="video/mp4">
+         </video>
          <div id="top-banner-fallback" style="display:none;" class="w-full min-h-[280px] sm:min-h-[380px] flex-col items-center justify-center p-8 text-center bg-gradient-to-r from-slate-50 via-blue-50/60 to-slate-50">
            <span class="text-xs font-extrabold uppercase tracking-widest text-[#0055a5] mb-2">Rimo Global Pharma</span>
            <span class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-1.5">Global Oncology &amp; Specialty Therapeutics</span>
@@ -926,6 +929,37 @@
  });
 
  renderProducts(1);
+
+ (function initHeroBannerVideo() {
+   const videoEl = document.getElementById('hero-banner-video');
+   const fallbackEl = document.getElementById('top-banner-fallback');
+   if (!videoEl || !fallbackEl) return;
+
+   videoEl.muted = true;
+   videoEl.defaultMuted = true;
+   videoEl.playsInline = true;
+
+   const showFallback = () => {
+     videoEl.style.display = 'none';
+     fallbackEl.style.display = 'flex';
+   };
+
+   const tryPlay = () => {
+     const playPromise = videoEl.play();
+     if (playPromise && typeof playPromise.catch === 'function') {
+       playPromise.catch(() => {});
+     }
+   };
+
+   videoEl.addEventListener('error', showFallback);
+   const sourceEl = videoEl.querySelector('source');
+   if (sourceEl) {
+     sourceEl.addEventListener('error', showFallback);
+   }
+   videoEl.addEventListener('loadedmetadata', tryPlay);
+   window.addEventListener('DOMContentLoaded', tryPlay);
+   tryPlay();
+ })();
  </script>
 </body>
 </html>
