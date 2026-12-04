@@ -28,34 +28,33 @@
     box-sizing: border-box;
   }
 
-  /* Large Roche-Style White Hero Banner */
-  .roche-large-hero {
+  /* Full-Width Roche-Style Hero Banner First, Then Content Below */
+  .roche-top-banner {
     width: 100%;
-    min-height: clamp(460px, 62vh, 640px);
     background-color: #ffffff;
     border-bottom: 1px solid #e2e8f0;
+  }
+  .roche-top-banner-media {
+    width: 100%;
+    max-height: 540px;
+    overflow: hidden;
+    background-color: #f8fafc;
     display: flex;
     align-items: center;
+    justify-content: center;
   }
-  .roche-large-hero-inner {
+  .roche-top-banner-media img {
     width: 100%;
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: clamp(36px, 5vw, 72px) clamp(16px, 4vw, 32px);
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    align-items: center;
-    gap: clamp(28px, 4vw, 56px);
+    height: auto;
+    max-height: 540px;
+    object-fit: cover;
+    display: block;
   }
-  @media (max-width: 960px) {
-    .roche-large-hero {
-      min-height: auto;
-    }
-    .roche-large-hero-inner {
-      grid-template-columns: 1fr;
-      padding: 36px 16px;
-      gap: 28px;
-    }
+  .roche-hero-copy-wrap {
+    width: 100%;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: clamp(28px, 4vw, 52px) clamp(16px, 4vw, 32px);
   }
   .roche-hero-kicker {
     display: inline-block;
@@ -66,42 +65,22 @@
     color: #0055a5;
     border-left: 3px solid #0055a5;
     padding-left: 10px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
   .roche-hero-heading {
-    font-size: clamp(1.85rem, 3.8vw, 3.15rem);
+    font-size: clamp(1.65rem, 3.4vw, 2.85rem);
     font-weight: 800;
-    line-height: 1.12;
+    line-height: 1.15;
     letter-spacing: -0.025em;
     color: #0f172a;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
   .roche-hero-sub {
-    font-size: clamp(0.9rem, 1.25vw, 1.05rem);
+    font-size: clamp(0.88rem, 1.2vw, 1.02rem);
     line-height: 1.7;
     color: #475569;
-    margin-bottom: 26px;
-    max-width: 640px;
-  }
-  .roche-hero-visual {
-    width: 100%;
-    min-height: clamp(260px, 36vw, 430px);
-    max-height: 450px;
-    border-radius: 16px;
-    overflow: hidden;
-    background-color: #f8fafc;
-    border: 1px solid #e2e8f0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 14px 34px -14px rgba(15, 23, 42, 0.12);
-  }
-  .roche-hero-visual img {
-    width: 100%;
-    height: 100%;
-    max-height: 450px;
-    object-fit: cover;
-    display: block;
+    margin-bottom: 22px;
+    max-width: 760px;
   }
 
   .new-ticker-bar { background: #14375e; border: 1px solid rgba(255, 255, 255, 0.2); padding: 11px 16px; overflow: hidden; }
@@ -186,41 +165,44 @@
 
   <!-- 2. Home Section Layout -->
  <section id="home" class="w-full bg-white">
-   <!-- Large White Roche-Style Hero Banner -->
-   <div class="roche-large-hero">
-     <div class="roche-large-hero-inner">
-       <div class="text-left">
-         <span class="roche-hero-kicker">Rimo Global Pharma &bull; Oncology &amp; Specialty Care</span>
-
-         <h1 class="roche-hero-heading">
-           Global B2B &amp; B2C Supplier of Life-Saving Oncology &amp; Specialty Medicine
-         </h1>
-
-         <p class="text-[#0055a5] font-bold text-xs sm:text-sm uppercase tracking-wider mb-3">
-           For Patients &amp; Healthcare Businesses Worldwide
-         </p>
-
-         <p class="roche-hero-sub">
-           Access to quality pharmaceutical products sourced from WHO-GMP and EU-GMP compliant certified partners in Bangladesh, with international supply support. Safe door-to-door delivery for B2C patients with a valid prescription, and reliable WHO-GMP certified wholesale sourcing for global hospitals, pharmacies, and distributors—shipped worldwide via strict cold-chain logistics (DHL &amp; Air Cargo).
-         </p>
-
-         <div class="flex flex-col sm:flex-row gap-3.5 max-w-xl">
-           <a href="https://wa.me/8801742705183?text=Hello%20Rimo%20Global%20Pharma,%20I%20have%20a%20Wholesale%20%26%20Bulk%20Inquiry%20(B2B%20Partners)." target="_blank" class="flex-1 bg-[#0055a5] hover:bg-[#003f7d] text-white font-bold text-xs uppercase tracking-wider px-6 py-3.5 rounded-xl shadow-sm transition text-center">
-             Wholesale &amp; Bulk Inquiry (B2B)
-           </a>
-           <a href="https://wa.me/8801742705183?text=Hello%20Rimo%20Global%20Pharma,%20I%20would%20like%20to%20order%20with%20a%20valid%20prescription%20(B2C)." target="_blank" class="flex-1 bg-white hover:bg-slate-50 text-[#0055a5] font-bold text-xs uppercase tracking-wider px-6 py-3.5 rounded-xl border border-[#0055a5] shadow-xs transition text-center">
-             Order with Prescription (B2C)
-           </a>
+   <!-- Step 1: Banner First (Below Header) -->
+   <div class="roche-top-banner">
+     <div class="max-w-7xl mx-auto">
+       <div class="roche-top-banner-media">
+         <img src="home-banner.png" alt="Rimo Global Pharma Oncology Banner" onerror="this.style.display='none'; document.getElementById('top-banner-fallback').style.display='flex';">
+         <div id="top-banner-fallback" style="display:none;" class="w-full min-h-[280px] sm:min-h-[380px] flex-col items-center justify-center p-8 text-center bg-gradient-to-r from-slate-50 via-blue-50/60 to-slate-50">
+           <span class="text-xs font-extrabold uppercase tracking-widest text-[#0055a5] mb-2">Rimo Global Pharma</span>
+           <span class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-1.5">Global Oncology &amp; Specialty Therapeutics</span>
+           <span class="text-xs sm:text-sm text-slate-600 max-w-md leading-relaxed">WHO-GMP &amp; EU-GMP compliant sourcing with cold-chain logistics worldwide.</span>
          </div>
        </div>
+     </div>
+   </div>
 
-       <div class="roche-hero-visual">
-         <img src="home-banner.png" alt="Rimo Global Pharma Oncology Banner" onerror="this.style.display='none'; document.getElementById('white-hero-fallback').style.display='flex';">
-         <div id="white-hero-fallback" style="display:none;" class="w-full h-72 flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-slate-50 to-blue-50/70">
-           <span class="text-xs font-extrabold uppercase tracking-widest text-[#0055a5] mb-2">Rimo Global Pharma</span>
-           <span class="text-xl font-extrabold text-slate-900 mb-1.5">Oncology &amp; Cold-Chain Logistics</span>
-           <span class="text-xs text-slate-600 max-w-xs leading-relaxed">WHO-GMP &amp; EU-GMP compliant sourcing with worldwide temperature-controlled dispatch.</span>
-         </div>
+   <!-- Step 2: Text & B2B / B2C Buttons Below Banner -->
+   <div class="roche-hero-copy-wrap">
+     <div class="max-w-7xl mx-auto">
+       <span class="roche-hero-kicker">Rimo Global Pharma &bull; Oncology &amp; Specialty Care</span>
+
+       <h1 class="roche-hero-heading">
+         Global B2B &amp; B2C Supplier of Life-Saving Oncology &amp; Specialty Medicine
+       </h1>
+
+       <p class="text-[#0055a5] font-bold text-xs sm:text-sm uppercase tracking-wider mb-3">
+         For Patients &amp; Healthcare Businesses Worldwide
+       </p>
+
+       <p class="roche-hero-sub">
+         Access to quality pharmaceutical products sourced from WHO-GMP and EU-GMP compliant certified partners in Bangladesh, with international supply support. Safe door-to-door delivery for B2C patients with a valid prescription, and reliable WHO-GMP certified wholesale sourcing for global hospitals, pharmacies, and distributors—shipped worldwide via strict cold-chain logistics (DHL &amp; Air Cargo).
+       </p>
+
+       <div class="flex flex-col sm:flex-row gap-3.5 max-w-2xl">
+         <a href="https://wa.me/8801742705183?text=Hello%20Rimo%20Global%20Pharma,%20I%20have%20a%20Wholesale%20%26%20Bulk%20Inquiry%20(B2B%20Partners)." target="_blank" class="flex-1 bg-[#0055a5] hover:bg-[#003f7d] text-white font-bold text-xs uppercase tracking-wider px-6 py-3.5 rounded-xl shadow-sm transition text-center">
+           Wholesale &amp; Bulk Inquiry (B2B)
+         </a>
+         <a href="https://wa.me/8801742705183?text=Hello%20Rimo%20Global%20Pharma,%20I%20would%20like%20to%20order%20with%20a%20valid%20prescription%20(B2C)." target="_blank" class="flex-1 bg-white hover:bg-slate-50 text-[#0055a5] font-bold text-xs uppercase tracking-wider px-6 py-3.5 rounded-xl border border-[#0055a5] shadow-xs transition text-center">
+           Order with Prescription (B2C)
+         </a>
        </div>
      </div>
    </div>
