@@ -76,13 +76,6 @@
     color: #0f172a;
     margin-bottom: 12px;
   }
-  .roche-hero-sub {
-    font-size: clamp(0.88rem, 1.2vw, 1.02rem);
-    line-height: 1.7;
-    color: #475569;
-    margin-bottom: 22px;
-    max-width: 760px;
-  }
 
   .new-ticker-bar { background: #14375e; border: 1px solid rgba(255, 255, 255, 0.2); padding: 11px 16px; overflow: hidden; }
   .hide-scrollbar::-webkit-scrollbar { display: none; }
@@ -182,7 +175,7 @@
      </div>
    </div>
 
-   <!-- Step 2: Text & B2B / B2C Buttons Below Banner -->
+   <!-- Step 2: Text, Video & B2B / B2C Buttons Below Banner -->
    <div class="roche-hero-copy-wrap">
      <div class="max-w-7xl mx-auto">
        <span class="roche-hero-kicker">Rimo Global Pharma &bull; Oncology &amp; Specialty Care</span>
@@ -191,13 +184,21 @@
          Global B2B &amp; B2C Supplier of Life-Saving Oncology &amp; Specialty Medicine
        </h1>
 
-       <p class="text-[#0055a5] font-bold text-xs sm:text-sm uppercase tracking-wider mb-3">
+       <p class="text-[#0055a5] font-bold text-xs sm:text-sm uppercase tracking-wider mb-5">
          For Patients &amp; Healthcare Businesses Worldwide
        </p>
 
-       <p class="roche-hero-sub">
-         Access to quality pharmaceutical products sourced from WHO-GMP and EU-GMP compliant certified partners in Bangladesh, with international supply support. Safe door-to-door delivery for B2C patients with a valid prescription, and reliable WHO-GMP certified wholesale sourcing for global hospitals, pharmacies, and distributors—shipped worldwide via strict cold-chain logistics (DHL &amp; Air Cargo).
-       </p>
+       <!-- Door-to-Door Video Placed Where the Blue-Marked Text Was -->
+       <div class="max-w-3xl mb-6">
+         <div class="relative bg-slate-900 border-4 border-blue-900 rounded-2xl overflow-hidden shadow-lg aspect-video">
+           <iframe class="absolute top-0 left-0 w-full h-full" 
+             src="https://www.youtube.com/embed/jFajnhkpn7Y?si=U-CVEaW82kQ0oFQk" 
+             title="Rimo Global Pharma Door to Door Delivery" frameborder="0" 
+             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+             referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+           </iframe>
+         </div>
+       </div>
 
        <div class="flex flex-col sm:flex-row gap-3.5 max-w-2xl">
          <a href="https://wa.me/8801742705183?text=Hello%20Rimo%20Global%20Pharma,%20I%20have%20a%20Wholesale%20%26%20Bulk%20Inquiry%20(B2B%20Partners)." target="_blank" class="flex-1 bg-[#0055a5] hover:bg-[#003f7d] text-white font-bold text-xs uppercase tracking-wider px-6 py-3.5 rounded-xl shadow-sm transition text-center">
@@ -302,10 +303,10 @@
    </div>
  </section>
 
- <!-- About Rimo Global Pharma & Video Section -->
+ <!-- About Rimo Global Pharma Section -->
  <section class="w-full bg-white py-16 border-t border-b border-slate-200">
    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
        
        <div class="lg:col-span-6 space-y-5 text-left">
          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
@@ -342,14 +343,15 @@
          </div>
        </div>
 
-       <div class="lg:col-span-6">
-         <div class="relative bg-slate-900 border-4 border-blue-900 rounded-2xl overflow-hidden shadow-lg aspect-video">
-          <iframe class="absolute top-0 left-0 w-full h-full" 
-        src="https://www.youtube.com/embed/jFajnhkpn7Y?si=U-CVEaW82kQ0oFQk" 
-        title="YouTube video player" frameborder="0" 
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
-</iframe>
+       <!-- Moved Blue-Marked Text Placed Here Inside About Rimo Global Pharma -->
+       <div class="lg:col-span-6 lg:mt-14">
+         <div class="bg-blue-50/60 border border-blue-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-4">
+           <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-[#0055a5] bg-white px-3 py-1 rounded-lg border border-blue-100">
+             Global Sourcing &amp; Cold-Chain Assurance
+           </span>
+           <p class="text-slate-700 text-sm sm:text-base leading-relaxed font-medium">
+             Access to quality pharmaceutical products sourced from WHO-GMP and EU-GMP compliant certified partners in Bangladesh, with international supply support. Safe door-to-door delivery for B2C patients with a valid prescription, and reliable WHO-GMP certified wholesale sourcing for global hospitals, pharmacies, and distributors—shipped worldwide via strict cold-chain logistics (DHL &amp; Air Cargo).
+           </p>
          </div>
        </div>
 
